@@ -11,7 +11,7 @@ public partial class App : Application
     public static App Instance => (App)Current;
 
     // Хоткей: поменяй здесь. Коды клавиш: https://learn.microsoft.com/windows/win32/inputdev/virtual-key-codes
-    const uint OpenVk = 0x44; // D -> Ctrl+Alt+D открыть список
+    const uint OpenVk = 0x44; // D -> Ctrl+D открыть список
 
     Mutex? _mutex;
     HotkeyHost? _hotkeys;
@@ -50,11 +50,11 @@ public partial class App : Application
 
         _hotkeys = new HotkeyHost();
         ClipboardUtil.Owner = _hotkeys.Handle;
-        bool ok = _hotkeys.Register(HotkeyHost.Ctrl | HotkeyHost.Alt, OpenVk, () => _main.Toggle());
+        bool ok = _hotkeys.Register(HotkeyHost.Ctrl, OpenVk, () => _main.Toggle());
 
         BuildTray();
         if (!ok) Toast.Show("Хоткей занят другой программой", "Поменяй OpenVk в App.xaml.cs");
-        else Toast.Show("Bookmarks запущен", "Ctrl+Alt+D - открыть");
+        else Toast.Show("Bookmarks запущен", "Ctrl+D - открыть");
     }
 
     void BuildTray()
