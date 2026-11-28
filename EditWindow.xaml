@@ -1,0 +1,83 @@
+<Window x:Class="Bookmarks.EditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bookmarks" Width="500" Height="780" FontSize="12.5" FontFamily="{StaticResource UiFont}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        Topmost="True" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+  <Window.Resources>
+    <!-- компактные поля: только в этом окне -->
+    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+      <Setter Property="Padding" Value="7,2"/>
+    </Style>
+    <Style TargetType="PasswordBox" BasedOn="{StaticResource {x:Type PasswordBox}}">
+      <Setter Property="Padding" Value="7,2"/>
+    </Style>
+    <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+      <Setter Property="FontSize" Value="11.5"/>
+      <Setter Property="Margin" Value="0,9,0,3"/>
+    </Style>
+  </Window.Resources>
+  <Border Margin="16" Padding="18,14" Background="{StaticResource Bg}" BorderBrush="{StaticResource Line}"
+          BorderThickness="1" CornerRadius="12">
+    <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.5"/></Border.Effect>
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+      <TextBlock x:Name="HeadText" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,-8,0">
+        <StackPanel Margin="0,0,10,0">
+          <TextBlock Text="Название" Style="{StaticResource Caption}"/>
+          <TextBox x:Name="NameBox"/>
+
+          <TextBlock Text="Описание" Style="{StaticResource Caption}"/>
+          <TextBox x:Name="DescBox"/>
+
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,5,0">
+              <TextBlock Text="Алиасы (через запятую)" Style="{StaticResource Caption}"/>
+              <TextBox x:Name="AliasBox"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="5,0,0,0">
+              <TextBlock Text="От нейросети (заменяются)" Style="{StaticResource Caption}"/>
+              <TextBox x:Name="AutoBox"/>
+            </StackPanel>
+          </Grid>
+
+          <TextBlock Text="Вкладка" Style="{StaticResource Caption}"/>
+          <WrapPanel x:Name="TabChips"/>
+
+          <TextBlock Text="Папка (вложенность через /, новая создастся сама)" Style="{StaticResource Caption}"/>
+          <TextBox x:Name="FolderBox"/>
+          <ScrollViewer MaxHeight="56" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0">
+            <WrapPanel x:Name="FolderChips" Margin="0,0,8,0"/>
+          </ScrollViewer>
+
+          <TextBlock Text="Что делает клик по названию" Style="{StaticResource Caption}"/>
+          <StackPanel x:Name="TypePanel" Orientation="Horizontal">
+            <RadioButton Style="{StaticResource Seg}" Tag="Link" Content="url" ToolTip="Ссылка: клик копирует, Ctrl+клик открывает"/>
+            <RadioButton Style="{StaticResource Seg}" Tag="Text" Content="text" ToolTip="Текст или команда: клик копирует"/>
+            <RadioButton Style="{StaticResource Seg}" Tag="Secret" Content="secret" ToolTip="Секрет: хранится зашифрованным, клик копирует"/>
+            <RadioButton Style="{StaticResource Seg}" Tag="Set" Content="values" ToolTip="Набор значений (логин, пароль...): копируются подряд в историю буфера"/>
+            <RadioButton Style="{StaticResource Seg}" Tag="Launch" Content="run" ToolTip="Запустить программу или файл"/>
+          </StackPanel>
+
+          <TextBlock x:Name="ValuesCaption" Text="Значения" Style="{StaticResource Caption}"/>
+          <StackPanel x:Name="FieldsPanel" Margin="0,4,0,0"/>
+          <Button x:Name="AddField" Content="Добавить значение" Style="{StaticResource Chip}" HorizontalAlignment="Left"
+                  Click="OnAddField" Margin="0,2,0,0"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2">
+        <TextBlock x:Name="Error" Foreground="{StaticResource Danger}" FontSize="12" Margin="0,8,0,0"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+          <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0" Padding="12,5"/>
+          <Button Content="Сохранить" Style="{StaticResource Primary}" IsDefault="True" Click="OnSave" Padding="12,5"/>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

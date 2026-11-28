@@ -1,0 +1,26 @@
+<Window x:Class="Bookmarks.FolderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bookmarks" Width="500" SizeToContent="Height" FontSize="13" FontFamily="{StaticResource UiFont}"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        Topmost="True" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+  <Border Margin="16" Padding="22,18" Background="{StaticResource Bg}" BorderBrush="{StaticResource Line}"
+          BorderThickness="1" CornerRadius="12">
+    <Border.Effect><DropShadowEffect BlurRadius="24" ShadowDepth="4" Opacity="0.5"/></Border.Effect>
+    <StackPanel>
+      <TextBlock Text="Папка" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Text}"/>
+      <TextBlock Text="Название" Style="{StaticResource Caption}"/>
+      <TextBox x:Name="NameBox"/>
+      <TextBlock Text="Алиасы для поиска (через запятую)" Style="{StaticResource Caption}"/>
+      <TextBox x:Name="AliasBox"/>
+      <TextBlock Text="Алиасы от нейросети (заменяются при импорте)" Style="{StaticResource Caption}"/>
+      <TextBox x:Name="AutoBox"/>
+      <TextBlock Text="Алиасы папки находят и все записи внутри неё." Foreground="{StaticResource Muted}" FontSize="11.5" Margin="0,8,0,0"/>
+      <TextBlock x:Name="Error" Foreground="{StaticResource Danger}" FontSize="12" Margin="0,6,0,0"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+        <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+        <Button Content="Сохранить" Style="{StaticResource Primary}" IsDefault="True" Click="OnOk"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
